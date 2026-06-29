@@ -44,6 +44,45 @@
 
 ### **--{SMAUG}--** Tools
 
+#### Incident forensics
+
+`/home/runner/work/_smaug_/_smaug_/tools/smaug_forensics.py` preserves incident evidence before analysis and writes a reusable incident bundle.
+
+It:
+
+- copies the live log directory into a timestamped evidence bundle
+- copies runtime player and system data, including `ban.lst` and `immortal.host`
+- copies matching core dump files
+- builds a player timeline CSV from preserved player files
+- extracts log-based origin indicators, account matches, ident usernames, ports, and event types
+- writes a markdown incident report plus JSON/CSV artifacts
+
+Example:
+
+```sh
+python3 /home/runner/work/_smaug_/_smaug_/tools/smaug_forensics.py \
+  --runtime-dir /opt/smaug/com/smaug \
+  --log-dir /opt/smaug/var/log/smaug \
+  --players suspect1 suspect2 \
+  --output-dir /tmp/smaug-incident
+```
+
+If you already have a generated `smaugd.conf`, you can point the tool at it and omit `--log-dir`:
+
+```sh
+python3 /home/runner/work/_smaug_/_smaug_/tools/smaug_forensics.py \
+  --runtime-dir /opt/smaug/com/smaug \
+  --service-config /opt/smaug/etc/smaug/smaugd.conf
+```
+
+The bundle contains:
+
+- `evidence/manifest.json`
+- `analysis/player_timeline.csv`
+- `analysis/network_events.json`
+- `analysis/origin_indicators.csv`
+- `analysis/incident_report.md`
+- `analysis/summary.json`
 
 
 #### TODO
